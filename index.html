@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BSESAC</title>
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0D47A1">
+
+    <!-- Styles -->
+    <style>
+        :root {
+            --primary-blue: #0D47A1;
+            --accent-red: #C62828;
+            --white: #FFFFFF;
+            --light-grey: #F5F7FA;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--white);
+            color: #1a1a1a;
+        }
+
+        header {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 28px;
+            }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+            .btn-primary:hover {
+                background: #08306b;
+            }
+
+        .btn-accent {
+            background: var(--accent-red);
+            color: var(--white);
+        }
+
+        footer {
+            background: var(--light-grey);
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BSESAC</h1>
+    </header>
+
+    <main>
+        <p>Welcome to the official BSESAC app!</p>
+        <button class="btn btn-primary">Get Started</button>
+        <button class="btn btn-accent">Learn More</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BSESAC. All rights reserved.</p>
+    </footer>
+
+    <!-- PWA service worker registration -->
+    <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js");
+      });
+    }
+    </script>
+
+</body>
+</html>
